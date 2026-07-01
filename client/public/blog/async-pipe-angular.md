@@ -1,5 +1,3 @@
-# TIL: How to use async | pipe in Angular
-
 I have a service that calls the api and gets some data to use it on my `MessagePreview` component.
 
 #### message-preview.component.ts

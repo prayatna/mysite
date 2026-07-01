@@ -1,29 +1,196 @@
 [
   {
-    "slug": "async-pipe-angular",
-    "title": "TIL: How to use async | pipe in Angular",
-    "excerpt": "Learn how to simplify Angular components by using the async pipe to handle observables directly in templates...",
-    "date": "October 23, 2020",
-    "readTime": "3 min read",
-    "tags": ["Angular", "Async Pipe", "Observables", "Best Practices"],
+    "slug": "create-dynamic-nested-menu-items-in-angular",
+    "title": "Create dynamic nested menu items in Angular",
+    "excerpt": "I was looking for ways to create a dynamic menu where we get list of menu items from the api and I...",
+    "date": "January 4, 2022",
+    "readTime": "2 min read",
+    "tags": [
+      "angular",
+      "recursion",
+      "ngtemplate",
+      "webdev"
+    ],
     "author": "Prayatna Bhattarai"
   },
   {
-    "slug": "wait-user-input-angular-forms",
-    "title": "TIL: How to wait after user input in Angular forms",
-    "excerpt": "Learn how to use RxJS operators like debounceTime and distinctUntilChanged with Angular's FormControl to delay execution after user input. Tips on unsubscribing to prevent memory leaks...",
-    "date": "October 21, 2020",
+    "slug": "http-subscription-on-rxjs-not-to-use-complete-as-a-finally-substitute",
+    "title": "Http Subscription on RxJs : not to use complete as a finally substitute",
+    "excerpt": "Coming from the promise land, I was never aware of how .finally was substituted when subscribed to an...",
+    "date": "March 16, 2021",
+    "readTime": "1 min read",
+    "tags": [
+      "rxjs",
+      "angular",
+      "promise",
+      "observable"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "rename-folder-to-lowercase-git",
+    "title": "Rename folder to lowercase - Git",
+    "excerpt": "We are always having issues renaming a folder to lower case because git does not tend to understand t...",
+    "date": "January 28, 2021",
+    "readTime": "1 min read",
+    "tags": [
+      "git"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "common-git-commands",
+    "title": "Common Git commands",
+    "excerpt": "Few of the git command that we use at Student Edge:           Pulling from origin (note: master below...",
+    "date": "December 1, 2020",
     "readTime": "2 min read",
-    "tags": ["Angular", "Reactive Forms", "TIL"],
+    "tags": [
+      "git"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "how-to-remove-local-branches-that-have-been-closed-on-master",
+    "title": "How to remove local branches that have been closed on master",
+    "excerpt": "In Git Bash/ Git CLI run the commands as follow (from whichever branch you are currently on):    git...",
+    "date": "November 23, 2020",
+    "readTime": "1 min read",
+    "tags": [
+      "git"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "til-how-to-pass-data-to-parent-component-on-a-hybrid-angular-project",
+    "title": "TIL: How to pass data to parent component on a hybrid Angular project",
+    "excerpt": "Unlike my previous post where we passed data to a child component, we will pass data from a child com...",
+    "date": "November 10, 2020",
+    "readTime": "1 min read",
+    "tags": [
+      "angular",
+      "todayilearned"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "til-how-to-use-form-builder-to-create-groups-in-angular",
+    "title": "TIL: How to use form builder to create groups in Angular",
+    "excerpt": "We can use the formBuilder service to group all the form fields. I start with injecting FormBuilder f...",
+    "date": "October 30, 2020",
+    "readTime": "1 min read",
+    "tags": [
+      "angular",
+      "todayilearned"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "til-how-to-create-a-custom-pipe-in-angular",
+    "title": "TIL: How to create a custom pipe in Angular",
+    "excerpt": "To build a custom pipe, just create a class that implements PipeTransfrom like this:           transf...",
+    "date": "October 29, 2020",
+    "readTime": "1 min read",
+    "tags": [
+      "angular",
+      "todayilearned"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "til-ngif-can-also-have-an-else-clause-in-angular",
+    "title": "TIL: ngIf can also have an else clause in Angular",
+    "excerpt": "I have a message component that makes an async call to retrieve the message. In my template, I use th...",
+    "date": "October 28, 2020",
+    "readTime": "1 min read",
+    "tags": [
+      "angular",
+      "todayilearned"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "til-how-to-use-async-pipe-and-populate-mat-select",
+    "title": "TIL: How to use async pipe and populate mat-select",
+    "excerpt": "I was trying to use async | pipe directly on the view to get all the country list and populate my mat...",
+    "date": "October 27, 2020",
+    "readTime": "1 min read",
+    "tags": [
+      "angular",
+      "todayilearned"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "til-how-to-pass-data-from-child-to-parent-component-using-a-template-variable",
+    "title": "TIL: How to pass data from child to parent component using a template variable",
+    "excerpt": "Was trying to look for ways on how to pass data around from a child to a parent component and I found...",
+    "date": "October 26, 2020",
+    "readTime": "1 min read",
+    "tags": [
+      "angular",
+      "todayilearned"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "til-how-to-pass-data-from-child-to-parent-component-in-angular",
+    "title": "TIL: How to pass data from child to parent component in Angular",
+    "excerpt": "A simple way to pass data from the child to the parent component using EventEmitter.   I have a child...",
+    "date": "October 25, 2020",
+    "readTime": "2 min read",
+    "tags": [
+      "angular",
+      "todayilearned"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "til-how-to-add-validation-on-agular-material-form-field",
+    "title": "TIL: How to add validation on Agular Material form field",
+    "excerpt": "I'm using a text area inside a form field from Angular Material components. My view for postMessage c...",
+    "date": "October 24, 2020",
+    "readTime": "1 min read",
+    "tags": [
+      "angular",
+      "todayilearned"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "async-pipe-angular",
+    "title": "TIL: How to use async | pipe in Angular",
+    "excerpt": "I have a service that calls the api and gets some data to use it on my MessagePreview component....",
+    "date": "October 23, 2020",
+    "readTime": "1 min read",
+    "tags": [
+      "angular",
+      "todayilearned"
+    ],
     "author": "Prayatna Bhattarai"
   },
   {
     "slug": "pass-data-to-child-angular",
     "title": "TIL: How to pass data to child component on a hybrid Angular project",
-    "excerpt": "Learn how to pass data from an AngularJS parent component to an Angular child component in a hybrid Angular project including using @Input...",
+    "excerpt": "I have been working on a project that is in the process of transitioning from AngularJS to Angular. W...",
     "date": "October 22, 2020",
-    "readTime": "3 min read",
-    "tags": ["Angular", "AngularJS", "Hybrid", "Input", "downgradeComponent"],
+    "readTime": "2 min read",
+    "tags": [
+      "angular",
+      "todayilearned"
+    ],
+    "author": "Prayatna Bhattarai"
+  },
+  {
+    "slug": "wait-user-input-angular-forms",
+    "title": "TIL: How to wait after user input in Angular forms",
+    "excerpt": "Welcome to the very first series of Today I Learned (Also, my first post after creating a dev.to acco...",
+    "date": "October 21, 2020",
+    "readTime": "2 min read",
+    "tags": [
+      "angular",
+      "reactiveforms",
+      "todayilearned"
+    ],
     "author": "Prayatna Bhattarai"
   }
 ]
