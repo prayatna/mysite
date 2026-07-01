@@ -1,31 +1,26 @@
-# TIL: How to wait after user input in Angular forms
-
-UPDATE: this post is migrated from dev.to
-
-Welcome to the very first series of Today I Learned (Also, my first post after creating a dev.to account for more than a year 😊).
+Welcome to the very first series of Today I Learned (Also, my first post after creating a dev.to account for more than a year 😊 ). I have decided to post "Today I Learned" for 30 days to keep myself motivated and share my knowledge. 
 
 Let's get straight to the point. I was trying to extract a url from the user input and get a web preview on the fly. I could only get that once I figure out the user has stopped typing. So I wanted to add a delay just before I execute my method to extract the url from the input text.
 
 I have my `PostMessageComponent` like:
-
 ```typescript
 @Component({
 	selector: 'post-message',
-	templateUrl: './post-message.component.html',
+	templateUrl: './post-message.component.html',	
 })
 export class PostMessageComponent implements OnInit, OnDestroy {
   message = new FormControl('');
   webLink: string;
-
+  
   messageSubscription: Subscription;
   constructor() { }
   ngOnInit() {
-	this.messageSubscription =
+	this.messageSubscription = 
         this.message.valueChanges.pipe(
 	  debounceTime(2000),
 	  distinctUntilChanged()
           ).subscribe(newMessage => {
-		this.webLink =
+		this.webLink = 
                     this.getUrlFromString(newMessage);
 	  });
     }
@@ -33,7 +28,7 @@ export class PostMessageComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.messageSubscription.unsubscribe();
   }
-```
+``` 
 
 I created a message `FormControl` which has `valuChanges` as `Observable`. Through RxJs you can always use `.pipe()` function to run operators one after the other. In this case, I used the `debounceTime(2000)` which emits the observable after 2s has passed. After the function is executed it runs `distinctUntilChanged()` which basically is another function that emits all the items the source Observable will emit only if the value is different from the previous one.
 
