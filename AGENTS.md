@@ -19,6 +19,11 @@ The blog is a static, file-driven system served from `client/public/blog/`:
 - **Loading:** `client/src/lib/blog.ts` — `getBlogPosts()` reads `index.json`;
   `getBlogPost(slug)` merges the manifest entry with the `<slug>.md` body.
 - **Routes:** `/blog` (`BlogList`) and `/blog/:slug` (`BlogPostPage`) in `client/src/App.tsx`.
+- **Home preview:** `client/src/pages/Home.tsx` also calls `getBlogPosts()` (via
+  react-query) and shows the latest 3 posts (`slice(0, 3)`, index.json is newest-first)
+  in the "Latest Blog Posts" section and footer "Recent Posts". Since `BlogPost` has no
+  gradient/icon fields, the card visuals come from module-level `BLOG_GRADIENTS`/`BLOG_ICONS`
+  arrays cycled by card index.
 
 ### Adding a post
 1. Add a `<slug>.md` file with the body under `client/public/blog/`.

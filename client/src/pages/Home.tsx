@@ -19,6 +19,20 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { useQuery } from "@tanstack/react-query";
+import { getBlogPosts } from "@/lib/blog";
+
+const BLOG_ICONS = [
+  <Code className="text-3xl text-white" />,
+  <Server className="text-3xl text-white" />,
+  <Rocket className="text-3xl text-white" />,
+];
+
+const BLOG_GRADIENTS = [
+  "from-primary-500 to-indigo-600",
+  "from-green-500 to-emerald-600",
+  "from-purple-500 to-pink-600",
+];
 
 export default function Home() {
   const { toast } = useToast();
@@ -149,41 +163,13 @@ export default function Home() {
     },
   ];
 
-  const blogPosts = [
-    {
-      title: "Building Scalable React Applications with TypeScript",
-      excerpt:
-        "Learn how to structure large React applications using TypeScript, exploring advanced patterns for component architecture, state management, and type safety...",
-      date: "March 15, 2024",
-      readTime: "5 min read",
-      tags: ["React", "TypeScript", "Architecture"],
-      slug: "building-scalable-react-applications",
-      icon: <Code className="text-3xl text-white" />,
-      gradient: "from-primary-500 to-indigo-600",
-    },
-    {
-      title: "Microservices Architecture: Lessons from Production",
-      excerpt:
-        "Real-world insights from implementing microservices at scale, including common pitfalls, monitoring strategies, and when monoliths might be better...",
-      date: "March 8, 2024",
-      readTime: "8 min read",
-      tags: ["Microservices", "DevOps", "Production"],
-      slug: "microservices-architecture-lessons",
-      icon: <Server className="text-3xl text-white" />,
-      gradient: "from-green-500 to-emerald-600",
-    },
-    {
-      title: "Modern Frontend Performance Optimization",
-      excerpt:
-        "Comprehensive guide to optimizing web applications for performance, covering code splitting, lazy loading, caching strategies, and Core Web Vitals...",
-      date: "February 28, 2024",
-      readTime: "6 min read",
-      tags: ["Performance", "Web Vitals", "Optimization"],
-      slug: "modern-frontend-performance",
-      icon: <Rocket className="text-3xl text-white" />,
-      gradient: "from-purple-500 to-pink-600",
-    },
-  ];
+  const { data: allBlogPosts = [] } = useQuery({
+    queryKey: ["blog-posts"],
+    queryFn: getBlogPosts,
+  });
+
+  // index.json is newest-first; show the latest 3 real posts.
+  const blogPosts = allBlogPosts.slice(0, 3);
 
   return (
     <div className="min-h-screen">
@@ -410,9 +396,11 @@ export default function Home() {
                 data-testid={`blog-card-${post.slug}`}
               >
                 <div
-                  className={`aspect-video bg-gradient-to-br ${post.gradient} flex items-center justify-center`}
+                  className={`aspect-video bg-gradient-to-br ${
+                    BLOG_GRADIENTS[index % BLOG_GRADIENTS.length]
+                  } flex items-center justify-center`}
                 >
-                  {post.icon}
+                  {BLOG_ICONS[index % BLOG_ICONS.length]}
                 </div>
 
                 <div className="p-6">
