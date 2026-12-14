@@ -47,6 +47,7 @@ correct code fences, `####` headings, multiple lists, tables, and images.
 ### Sharp edge: dev.to source markdown
 Posts were migrated from dev.to. dev.to's `body_markdown` sometimes emits ATX headings
 with no space after the `#`s (e.g. `####message-preview.component.ts`), which is not a
-valid heading and renders as literal text. When importing more dev.to content, normalize
-headings (insert the space) **outside code fences only** so `#include`-style lines inside
-fenced code are left untouched.
+valid heading and renders as literal text. `scripts/guards/blog-content.mjs` fails on
+that, and also when `index.json` is not newest-first, a slug has no markdown file (or
+the reverse), or a body starts with YAML frontmatter. Fix the content; do not weaken
+the guard.
