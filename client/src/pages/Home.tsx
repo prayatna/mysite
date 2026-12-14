@@ -3,7 +3,6 @@ import {
   Mail,
   Github,
   Linkedin,
-  Twitter,
   Calendar,
   ArrowRight,
   MapPin,
@@ -14,13 +13,12 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useState } from "react";
-import { useToast } from "@/hooks/use-toast";
 import { useQuery } from "@tanstack/react-query";
 import { getBlogPosts } from "@/lib/blog";
 import { blogVisual } from "@/lib/blogVisual";
+import { site } from "@/lib/site";
 
 export default function Home() {
-  const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -39,11 +37,8 @@ export default function Home() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message sent!",
-      description: "Thank you for reaching out. I'll get back to you soon.",
-    });
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const skills = {
@@ -137,7 +132,7 @@ export default function Home() {
       company: "Bankwest",
       period: "2021 - 2022",
       description:
-        "Built and deployed web and APIs in customer facing online banking sytem using .NET, Angular and AngularJS. Collaborated with design team to create responsive, user-friendly interfaces.",
+        "Built and deployed web and APIs in customer facing online banking system using .NET, Angular and AngularJS. Collaborated with design team to create responsive, user-friendly interfaces.",
     },
     {
       title: "Developer",
@@ -205,25 +200,18 @@ export default function Home() {
 
             <div className="flex justify-center space-x-6">
               <a
-                href="https://github.com/prayatna"
+                href={site.github}
                 className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors text-2xl"
                 data-testid="link-github"
               >
                 <Github />
               </a>
               <a
-                href="https://linkedin.com/in/prayatnabhattarai/"
+                href={site.linkedin}
                 className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors text-2xl"
                 data-testid="link-linkedin"
               >
                 <Linkedin />
-              </a>
-              <a
-                href="https://twitter.com"
-                className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors text-2xl"
-                data-testid="link-twitter"
-              >
-                <Twitter />
               </a>
             </div>
           </div>
@@ -475,6 +463,18 @@ export default function Home() {
                 <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center flex-shrink-0">
                   <Mail className="text-primary-600 dark:text-primary-400" />
                 </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
+                    Email
+                  </h3>
+                  <a
+                    href={`mailto:${site.email}`}
+                    className="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
+                    data-testid="contact-email"
+                  >
+                    {site.email}
+                  </a>
+                </div>
               </div>
 
               <div className="flex items-start space-x-4">
@@ -485,12 +485,13 @@ export default function Home() {
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
                     LinkedIn
                   </h3>
-                  <p
-                    className="text-gray-600 dark:text-gray-300"
+                  <a
+                    href={site.linkedin}
+                    className="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
                     data-testid="contact-linkedin"
                   >
                     linkedin.com/in/prayatnabhattarai
-                  </p>
+                  </a>
                 </div>
               </div>
 
@@ -502,12 +503,13 @@ export default function Home() {
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
                     GitHub
                   </h3>
-                  <p
-                    className="text-gray-600 dark:text-gray-300"
+                  <a
+                    href={site.github}
+                    className="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
                     data-testid="contact-github"
                   >
                     github.com/prayatna
-                  </p>
+                  </a>
                 </div>
               </div>
 
@@ -619,7 +621,7 @@ export default function Home() {
                 className="w-full px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white shadow-lg hover:shadow-xl transition-all"
                 data-testid="button-send-message"
               >
-                Send Message
+                Email me
               </Button>
             </form>
           </div>
@@ -639,28 +641,21 @@ export default function Home() {
               </p>
               <div className="flex space-x-4">
                 <a
-                  href="https://github.com"
+                  href={site.github}
                   className="text-gray-400 hover:text-primary-400 transition-colors"
                   data-testid="footer-github"
                 >
                   <Github className="text-xl" />
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href={site.linkedin}
                   className="text-gray-400 hover:text-primary-400 transition-colors"
                   data-testid="footer-linkedin"
                 >
                   <Linkedin className="text-xl" />
                 </a>
                 <a
-                  href="https://twitter.com"
-                  className="text-gray-400 hover:text-primary-400 transition-colors"
-                  data-testid="footer-twitter"
-                >
-                  <Twitter className="text-xl" />
-                </a>
-                <a
-                  href="mailto:praytana.student+mysite@gmail.com"
+                  href={`mailto:${site.email}`}
                   className="text-gray-400 hover:text-primary-400 transition-colors"
                   data-testid="footer-email"
                 >
@@ -674,7 +669,7 @@ export default function Home() {
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="#home"
+                    href="/#home"
                     className="text-gray-300 hover:text-primary-400 transition-colors"
                     data-testid="footer-link-home"
                   >
@@ -683,7 +678,7 @@ export default function Home() {
                 </li>
                 <li>
                   <a
-                    href="#about"
+                    href="/#about"
                     className="text-gray-300 hover:text-primary-400 transition-colors"
                     data-testid="footer-link-about"
                   >
@@ -701,7 +696,7 @@ export default function Home() {
                 </li>
                 <li>
                   <a
-                    href="#contact"
+                    href="/#contact"
                     className="text-gray-300 hover:text-primary-400 transition-colors"
                     data-testid="footer-link-contact"
                   >
@@ -733,7 +728,7 @@ export default function Home() {
 
           <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-400 text-sm" data-testid="footer-copyright">
-              © 2024 Prayatna Bhattarai. All rights reserved.
+              © {new Date().getFullYear()} {site.name}. All rights reserved.
             </p>
             <p
               className="text-gray-400 text-sm mt-4 md:mt-0"
