@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - name: Guards
+        run: |
+          shopt -s nullglob
+          files=(scripts/guards/*.mjs)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "scripts/guards is empty. Add a guard that fails if this weed grows back."
+            exit 1
+          fi
+          failed=0
+          for f in "${files[@]}"; do
+            echo "→ $f"
+            node "$f" || failed=1
+          done
+          exit $failed
