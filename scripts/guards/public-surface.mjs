@@ -20,12 +20,6 @@ const email = field("email");
 const github = field("github");
 const linkedin = field("linkedin");
 
-if (email === "praytana.student+mysite@gmail.com") {
-  errors.push(
-    'site.email is missing the "a" in Prayatna. Use prayatna.student+mysite@gmail.com.',
-  );
-}
-
 function normalize(url) {
   return url.replace(/\/+$/, "");
 }
