@@ -30,10 +30,10 @@ for (const file of filesToScan) {
   if (!fs.existsSync(file)) continue;
   const text = fs.readFileSync(file, "utf8");
   const packagePattern =
-    /(?:from|import)\s*\(?\s*["']([^"']+)["']|require\(\s*["']([^"']+)["']\s*\)/g;
+    /(?:from|import)\s*\(?\s*["']([^"']+)["']|require\(\s*["']([^"']+)["']\s*\)|@plugin\s+['"]([^'"]+)['"]/g;
   let match;
   while ((match = packagePattern.exec(text))) {
-    const spec = match[1] || match[2];
+    const spec = match[1] || match[2] || match[3];
     if (!spec || spec.startsWith(".") || spec.startsWith("@/")) continue;
     importedPackages.add(
       spec.startsWith("@")
