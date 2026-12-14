@@ -9,19 +9,16 @@ export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const scrollToSection = (sectionId: string) => {
-    if (location !== "/") return;
-
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleNavClick = (href: string, sectionId?: string) => {
+  const goToSection = (sectionId: string) => {
     setIsMenuOpen(false);
-    if (sectionId && location === "/") {
+    if (location === "/") {
       scrollToSection(sectionId);
+      return;
     }
+    window.location.assign(`/#${sectionId}`);
   };
 
   useEffect(() => {
@@ -50,7 +47,7 @@ export default function Navigation() {
               href="/"
               className="text-xl font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors"
               data-testid="logo-link"
-              onClick={() => handleNavClick("/")}
+              onClick={() => setIsMenuOpen(false)}
             >
               Prayatna Bhattarai
             </Link>
@@ -65,12 +62,12 @@ export default function Navigation() {
                   : "text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
               }`}
               data-testid="nav-home"
-              onClick={() => handleNavClick("/")}
+              onClick={() => setIsMenuOpen(false)}
             >
               Home
             </Link>
             <button
-              onClick={() => scrollToSection("about")}
+              onClick={() => goToSection("about")}
               className="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
               data-testid="nav-about"
             >
@@ -84,12 +81,12 @@ export default function Navigation() {
                   : "text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
               }`}
               data-testid="nav-blog"
-              onClick={() => handleNavClick("/blog")}
+              onClick={() => setIsMenuOpen(false)}
             >
               Blog
             </Link>
             <button
-              onClick={() => scrollToSection("contact")}
+              onClick={() => goToSection("contact")}
               className="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
               data-testid="nav-contact"
             >
@@ -124,7 +121,6 @@ export default function Navigation() {
           </div>
         </div>
 
-        {/* Mobile menu */}
         {isMenuOpen && (
           <div className="md:hidden border-t border-gray-200 dark:border-slate-700 py-4">
             <div className="flex flex-col space-y-4">
@@ -132,15 +128,12 @@ export default function Navigation() {
                 href="/"
                 className="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                 data-testid="mobile-nav-home"
-                onClick={() => handleNavClick("/")}
+                onClick={() => setIsMenuOpen(false)}
               >
                 Home
               </Link>
               <button
-                onClick={() => {
-                  handleNavClick("/", "about");
-                  scrollToSection("about");
-                }}
+                onClick={() => goToSection("about")}
                 className="text-left text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                 data-testid="mobile-nav-about"
               >
@@ -150,15 +143,12 @@ export default function Navigation() {
                 href="/blog"
                 className="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                 data-testid="mobile-nav-blog"
-                onClick={() => handleNavClick("/blog")}
+                onClick={() => setIsMenuOpen(false)}
               >
                 Blog
               </Link>
               <button
-                onClick={() => {
-                  handleNavClick("/", "contact");
-                  scrollToSection("contact");
-                }}
+                onClick={() => goToSection("contact")}
                 className="text-left text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                 data-testid="mobile-nav-contact"
               >

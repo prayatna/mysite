@@ -84,6 +84,13 @@
     font-family: var(--font-sans);
   }
 
+  #home,
+  #about,
+  #blog,
+  #contact {
+    scroll-margin-top: 5rem;
+  }
+
   .blog-content {
     line-height: 1.7;
   }
