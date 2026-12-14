@@ -3,9 +3,11 @@
 This file is the project's committed home for project-intrinsic agent knowledge: build, test, release, architecture, and sharp-edge notes that should travel with the code.
 
 ## Commands
-- `npm run dev` — start Vite dev server (`npx vite`).
+- `npm run dev` — start the local Vite dev server (`vite`).
 - `npm run check` — TypeScript type-check (`tsc`).
-- `npm run build` — production build (`vite build`).
+- `npm run build` — production build (`vite build` → `dist/public`).
+- `npm run start` — serve that build (`vite preview`). There is no Express server.
+- Node `>=20.19.0` (see `engines`). CI and `scripts/guards/*.mjs` run on every push.
 
 ## Blog system
 The blog is a static, file-driven system served from `client/public/blog/`:
