@@ -186,7 +186,7 @@ export default function BlogPostPage() {
           <footer className="mt-12 pt-8 border-t border-gray-200 dark:border-slate-700">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-gradient-to-r from-primary-500 to-indigo-600 rounded-full flex items-center justify-center">
+                <div className="w-12 h-12 bg-linear-to-r from-primary-500 to-indigo-600 rounded-full flex items-center justify-center">
                   <User className="text-white" />
                 </div>
                 <div>

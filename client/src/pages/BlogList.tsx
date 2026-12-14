@@ -58,7 +58,7 @@ export default function BlogList() {
             const { icon: Icon, gradient } = blogVisual(index);
             return (
             <Card key={post.slug} className="bg-white dark:bg-slate-900 shadow-lg hover:shadow-xl transition-shadow overflow-hidden group" data-testid={`blog-card-${post.slug}`}>
-              <div className={`aspect-video bg-gradient-to-br ${gradient} flex items-center justify-center`}>
+              <div className={`aspect-video bg-linear-to-br ${gradient} flex items-center justify-center`}>
                 <Icon className="h-8 w-8 text-white" />
               </div>
               

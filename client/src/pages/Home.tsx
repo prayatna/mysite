@@ -154,11 +154,11 @@ export default function Home() {
     <div className="min-h-screen">
       <section
         id="home"
-        className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-slate-900 dark:to-slate-800 transition-colors"
+        className="min-h-screen flex items-center justify-center bg-linear-to-br from-blue-50 to-indigo-100 dark:from-slate-900 dark:to-slate-800 transition-colors"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="text-center animate-fade-in">
-            <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-r from-primary-500 to-indigo-600 flex items-center justify-center overflow-hidden">
+            <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-linear-to-r from-primary-500 to-indigo-600 flex items-center justify-center overflow-hidden">
               <img
                 src="/dp_avt.jpeg"
                 alt="Prayatna avatar"
@@ -167,7 +167,7 @@ export default function Home() {
               />
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-primary-600 to-indigo-600 bg-clip-text text-transparent">
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-linear-to-r from-primary-600 to-indigo-600 bg-clip-text text-transparent">
               Prayatna Bhattarai
             </h1>
 
@@ -367,7 +367,7 @@ export default function Home() {
                 data-testid={`blog-card-${post.slug}`}
               >
                 <div
-                  className={`aspect-video bg-gradient-to-br ${gradient} flex items-center justify-center`}
+                  className={`aspect-video bg-linear-to-br ${gradient} flex items-center justify-center`}
                 >
                   <Icon className="h-8 w-8 text-white" />
                 </div>
@@ -460,7 +460,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12">
             <div className="space-y-8">
               <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center shrink-0">
                   <Mail className="text-primary-600 dark:text-primary-400" />
                 </div>
                 <div>
@@ -478,7 +478,7 @@ export default function Home() {
               </div>
 
               <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center shrink-0">
                   <Linkedin className="text-primary-600 dark:text-primary-400" />
                 </div>
                 <div>
@@ -496,7 +496,7 @@ export default function Home() {
               </div>
 
               <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center shrink-0">
                   <Github className="text-primary-600 dark:text-primary-400" />
                 </div>
                 <div>
@@ -514,7 +514,7 @@ export default function Home() {
               </div>
 
               <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center shrink-0">
                   <MapPin className="text-primary-600 dark:text-primary-400" />
                 </div>
                 <div>
