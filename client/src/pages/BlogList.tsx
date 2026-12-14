@@ -1,8 +1,9 @@
 import { Link } from 'wouter';
-import { Calendar, ArrowRight, Code, Server, Rocket } from 'lucide-react';
+import { Calendar, ArrowRight } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { useQuery } from '@tanstack/react-query';
 import { getBlogPosts } from '@/lib/blog';
+import { blogVisual } from '@/lib/blogVisual';
 
 export default function BlogList() {
   const { data: blogPosts = [], isLoading } = useQuery({
@@ -42,20 +43,6 @@ export default function BlogList() {
     );
   }
 
-  const getIconForSlug = (slug: string) => {
-    if (slug.includes('react')) return <Code className="text-3xl text-white" />;
-    if (slug.includes('microservices')) return <Server className="text-3xl text-white" />;
-    if (slug.includes('performance')) return <Rocket className="text-3xl text-white" />;
-    return <Code className="text-3xl text-white" />;
-  };
-
-  const getGradientForSlug = (slug: string) => {
-    if (slug.includes('react')) return 'from-primary-500 to-indigo-600';
-    if (slug.includes('microservices')) return 'from-green-500 to-emerald-600';
-    if (slug.includes('performance')) return 'from-purple-500 to-pink-600';
-    return 'from-blue-500 to-cyan-600';
-  };
-
   return (
     <div className="min-h-screen pt-20 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -67,10 +54,12 @@ export default function BlogList() {
         </div>
         
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {blogPosts.map((post) => (
+          {blogPosts.map((post, index) => {
+            const { icon: Icon, gradient } = blogVisual(index);
+            return (
             <Card key={post.slug} className="bg-white dark:bg-slate-900 shadow-lg hover:shadow-xl transition-shadow overflow-hidden group" data-testid={`blog-card-${post.slug}`}>
-              <div className={`aspect-video bg-gradient-to-br ${getGradientForSlug(post.slug)} flex items-center justify-center`}>
-                {getIconForSlug(post.slug)}
+              <div className={`aspect-video bg-gradient-to-br ${gradient} flex items-center justify-center`}>
+                <Icon className="h-8 w-8 text-white" />
               </div>
               
               <div className="p-6">
@@ -108,7 +97,8 @@ export default function BlogList() {
                 </Link>
               </div>
             </Card>
-          ))}
+            );
+          })}
         </div>
 
         {blogPosts.length === 0 && (

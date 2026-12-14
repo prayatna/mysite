@@ -4,10 +4,6 @@ import {
   Github,
   Linkedin,
   Twitter,
-  User,
-  Code,
-  Server,
-  Rocket,
   Calendar,
   ArrowRight,
   MapPin,
@@ -21,18 +17,7 @@ import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery } from "@tanstack/react-query";
 import { getBlogPosts } from "@/lib/blog";
-
-const BLOG_ICONS = [
-  <Code className="text-3xl text-white" />,
-  <Server className="text-3xl text-white" />,
-  <Rocket className="text-3xl text-white" />,
-];
-
-const BLOG_GRADIENTS = [
-  "from-primary-500 to-indigo-600",
-  "from-green-500 to-emerald-600",
-  "from-purple-500 to-pink-600",
-];
+import { blogVisual } from "@/lib/blogVisual";
 
 export default function Home() {
   const { toast } = useToast();
@@ -168,12 +153,10 @@ export default function Home() {
     queryFn: getBlogPosts,
   });
 
-  // index.json is newest-first; show the latest 3 real posts.
   const blogPosts = allBlogPosts.slice(0, 3);
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
       <section
         id="home"
         className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-slate-900 dark:to-slate-800 transition-colors"
@@ -247,7 +230,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About Section */}
       <section
         id="about"
         className="py-20 bg-white dark:bg-slate-900 transition-colors"
@@ -372,7 +354,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Blog Preview Section */}
       <section
         id="blog"
         className="py-20 bg-gray-50 dark:bg-slate-800 transition-colors"
@@ -389,18 +370,18 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {blogPosts.map((post, index) => (
+            {blogPosts.map((post, index) => {
+              const { icon: Icon, gradient } = blogVisual(index);
+              return (
               <Card
                 key={post.slug}
                 className="bg-white dark:bg-slate-900 shadow-lg hover:shadow-xl transition-shadow overflow-hidden group"
                 data-testid={`blog-card-${post.slug}`}
               >
                 <div
-                  className={`aspect-video bg-gradient-to-br ${
-                    BLOG_GRADIENTS[index % BLOG_GRADIENTS.length]
-                  } flex items-center justify-center`}
+                  className={`aspect-video bg-gradient-to-br ${gradient} flex items-center justify-center`}
                 >
-                  {BLOG_ICONS[index % BLOG_ICONS.length]}
+                  <Icon className="h-8 w-8 text-white" />
                 </div>
 
                 <div className="p-6">
@@ -454,7 +435,8 @@ export default function Home() {
                   </Link>
                 </div>
               </Card>
-            ))}
+              );
+            })}
           </div>
 
           <div className="text-center">
@@ -472,7 +454,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Contact Section */}
       <section
         id="contact"
         className="py-20 bg-white dark:bg-slate-900 transition-colors"
@@ -645,7 +626,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="bg-gray-900 dark:bg-slate-950 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
