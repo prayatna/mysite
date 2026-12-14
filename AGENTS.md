@@ -33,8 +33,11 @@ The blog is a static, file-driven system served from `client/public/blog/`:
 
 ### Rendering
 `client/src/components/BlogPost.tsx` renders bodies with **react-markdown** +
-`remark-gfm` (tables, strikethrough, task lists, autolinks) + `rehype-highlight`
-(syntax highlighting via highlight.js; theme `github-dark.css` imported in the component).
+`remark-gfm` (tables, strikethrough, task lists, autolinks) + `rehypeHighlightPosts`
+from `client/src/lib/highlight.ts` (highlight.js grammars for the languages the
+posts actually fence; theme `github-dark.css` imported in the component).
+Do not switch this back to `rehype-highlight`: that import pulls lowlight's whole
+common grammar set into the client bundle. `scripts/guards/highlight-languages.mjs` fails if it returns.
 Links get `target="_blank" rel="noopener noreferrer"`. Blog typography lives under the
 `.blog-content` CSS block in `client/src/index.css` (headings incl. `h4`, `pre`/`code`,
 tables, images, links). The container keeps `data-testid="markdown-content"`.
