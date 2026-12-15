@@ -145,8 +145,8 @@
     "author": "Prayatna Bhattarai"
   },
   {
-    "slug": "til-how-to-add-validation-on-agular-material-form-field",
-    "title": "TIL: How to add validation on Agular Material form field",
+    "slug": "til-how-to-add-validation-on-angular-material-form-field",
+    "title": "TIL: How to add validation on Angular Material form field",
     "excerpt": "I'm using a text area inside a form field from Angular Material components. My view for postMessage c...",
     "date": "October 24, 2020",
     "readTime": "1 min read",
