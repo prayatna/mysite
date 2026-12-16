@@ -1,13 +1,5 @@
 import { Link } from "wouter";
-import {
-  Mail,
-  Github,
-  Linkedin,
-  Calendar,
-  ArrowRight,
-  MapPin,
-} from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { Mail, Github, Linkedin, ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,8 +7,9 @@ import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getBlogPosts } from "@/lib/blog";
-import { blogVisual } from "@/lib/blogVisual";
 import { site } from "@/lib/site";
+import { scrollToId } from "@/lib/scroll";
+import BlogRow from "@/components/BlogRow";
 
 export default function Home() {
   const [formData, setFormData] = useState({
@@ -42,81 +35,9 @@ export default function Home() {
   };
 
   const skills = {
-    frontend: [
-      {
-        name: "Angular",
-        color: "bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200",
-      },
-      {
-        name: "React",
-        color: "bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200",
-      },
-      {
-        name: "TypeScript",
-        color: "bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200",
-      },
-      {
-        name: "Material UI",
-        color: "bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200",
-      },
-      {
-        name: "CSS",
-        color: "bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200",
-      },
-      {
-        name: "Javascript",
-        color: "bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200",
-      },
-    ],
-    backend: [
-      {
-        name: "C#/.NET",
-        color:
-          "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200",
-      },
-      {
-        name: "Python",
-        color:
-          "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200",
-      },
-      {
-        name: "SQL",
-        color:
-          "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200",
-      },
-      {
-        name: "REST APIs",
-        color:
-          "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200",
-      },
-    ],
-    tools: [
-      {
-        name: "Docker",
-        color:
-          "bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200",
-      },
-      {
-        name: "AWS",
-        color:
-          "bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200",
-      },
-      {
-        name: "Git",
-        color:
-          "bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200",
-      },
-      {
-        name: "CI/CD",
-        color:
-          "bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200",
-      },
-      {
-        name: "Kubernetes",
-        color:
-          "bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200",
-      },
-    ],
+    frontend: ["Angular", "React", "TypeScript", "Material UI", "CSS", "Javascript"],
+    backend: ["C#/.NET", "Python", "SQL", "REST APIs"],
+    tools: ["Docker", "AWS", "Git", "CI/CD", "Kubernetes"],
   };
 
   const experience = [
@@ -151,569 +72,400 @@ export default function Home() {
   const blogPosts = allBlogPosts.slice(0, 3);
 
   return (
-    <div className="min-h-screen">
-      <section
-        id="home"
-        className="min-h-screen flex items-center justify-center bg-linear-to-br from-blue-50 to-indigo-100 dark:from-slate-900 dark:to-slate-800 transition-colors"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="text-center animate-fade-in">
-            <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-linear-to-r from-primary-500 to-indigo-600 flex items-center justify-center overflow-hidden">
-              <img
-                src="/dp_avt.jpeg"
-                alt="Prayatna avatar"
-                className="w-full h-full object-cover"
-                data-testid="hero-avatar"
-              />
-            </div>
-
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-linear-to-r from-primary-600 to-indigo-600 bg-clip-text text-transparent">
-              Prayatna Bhattarai
+    <>
+      <main>
+        <section id="home" className="hero">
+          <div className="wrap">
+            <h1 className="hero-name rise" style={{ "--i": 0 } as React.CSSProperties}>
+              <span>Prayatna</span>
+              <span>
+                <em>Bhattarai</em>
+              </span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-              Full-Stack Software Engineer passionate about building scalable
-              web applications and sharing knowledge through code.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-              <Button
-                onClick={() =>
-                  document
-                    .getElementById("about")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-                className="px-8 py-3 bg-primary-600 hover:bg-primary-700 text-white shadow-lg hover:shadow-xl transition-all"
-                data-testid="button-view-work"
-              >
-                View My Work
-              </Button>
-              <Button
-                variant="outline"
-                asChild
-                className="px-8 py-3 border-2 border-primary-600 text-primary-600 dark:text-primary-400 hover:bg-primary-600 hover:text-white"
-                data-testid="button-read-blog"
-              >
-                <Link href="/blog">Read My Blog</Link>
-              </Button>
-            </div>
-
-            <div className="flex justify-center space-x-6">
-              <a
-                href={site.github}
-                className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors text-2xl"
-                data-testid="link-github"
-              >
-                <Github />
-              </a>
-              <a
-                href={site.linkedin}
-                className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors text-2xl"
-                data-testid="link-linkedin"
-              >
-                <Linkedin />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="about"
-        className="py-20 bg-white dark:bg-slate-900 transition-colors"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 animate-slide-up">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">
-              About Me
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              I'm a passionate software engineer with 8+ years of experience
-              building web applications. I love solving complex problems and
-              creating efficient, scalable solutions.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-12 mb-16">
-            <div className="space-y-6">
-              <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-6">
-                Technical Skills
-              </h3>
-
-              <div className="skill-category mb-6">
-                <h4 className="text-lg font-medium text-gray-800 dark:text-gray-200 mb-3">
-                  Frontend
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {skills.frontend.map((skill) => (
-                    <span
-                      key={skill.name}
-                      className={`px-3 py-1 ${skill.color} rounded-full text-sm`}
-                      data-testid={`skill-${skill.name
-                        .toLowerCase()
-                        .replace(".", "-")}`}
-                    >
-                      {skill.name}
-                    </span>
-                  ))}
+            <div className="meta">
+              <div className="who rise" style={{ "--i": 2 } as React.CSSProperties}>
+                <div className="avatar">
+                  <img
+                    src="/dp_avt.jpeg"
+                    alt="Prayatna avatar"
+                    width={371}
+                    height={371}
+                    data-testid="hero-avatar"
+                  />
                 </div>
-              </div>
-
-              <div className="skill-category mb-6">
-                <h4 className="text-lg font-medium text-gray-800 dark:text-gray-200 mb-3">
-                  Backend
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {skills.backend.map((skill) => (
-                    <span
-                      key={skill.name}
-                      className={`px-3 py-1 ${skill.color} rounded-full text-sm`}
-                      data-testid={`skill-${skill.name
-                        .toLowerCase()
-                        .replace(".", "-")}`}
-                    >
-                      {skill.name}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="skill-category">
-                <h4 className="text-lg font-medium text-gray-800 dark:text-gray-200 mb-3">
-                  Tools & DevOps
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {skills.tools.map((skill) => (
-                    <span
-                      key={skill.name}
-                      className={`px-3 py-1 ${skill.color} rounded-full text-sm`}
-                      data-testid={`skill-${skill.name
-                        .toLowerCase()
-                        .replace("/", "-")
-                        .replace(" ", "-")}`}
-                    >
-                      {skill.name}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-6">
-                Experience
-              </h3>
-
-              {experience.map((job, index) => (
-                <div
-                  key={index}
-                  className="border-l-4 border-primary-500 pl-6 pb-6"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-                    <h4
-                      className="text-lg font-semibold text-gray-900 dark:text-white"
-                      data-testid={`job-title-${index}`}
-                    >
-                      {job.title}
-                    </h4>
-                    <span
-                      className="text-sm text-gray-500 dark:text-gray-400"
-                      data-testid={`job-period-${index}`}
-                    >
-                      {job.period}
-                    </span>
-                  </div>
-                  <p
-                    className="text-primary-600 dark:text-primary-400 font-medium mb-2"
-                    data-testid={`job-company-${index}`}
-                  >
-                    {job.company}
-                  </p>
-                  <p
-                    className="text-gray-600 dark:text-gray-300 text-sm"
-                    data-testid={`job-description-${index}`}
-                  >
-                    {job.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="blog"
-        className="py-20 bg-gray-50 dark:bg-slate-800 transition-colors"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 animate-slide-up">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">
-              Latest Blog Posts
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              I write about software development, technology trends, and lessons
-              learned from building applications.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {blogPosts.map((post, index) => {
-              const { icon: Icon, gradient } = blogVisual(index);
-              return (
-              <Card
-                key={post.slug}
-                className="bg-white dark:bg-slate-900 shadow-lg hover:shadow-xl transition-shadow overflow-hidden group"
-                data-testid={`blog-card-${post.slug}`}
-              >
-                <div
-                  className={`aspect-video bg-linear-to-br ${gradient} flex items-center justify-center`}
-                >
-                  <Icon className="h-8 w-8 text-white" />
-                </div>
-
-                <div className="p-6">
-                  <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3">
-                    <Calendar className="w-4 h-4 mr-2" />
-                    <span data-testid={`blog-date-${post.slug}`}>
-                      {post.date}
-                    </span>
-                    <span className="mx-2">•</span>
-                    <span data-testid={`blog-read-time-${post.slug}`}>
-                      {post.readTime}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      data-testid={`blog-title-link-${post.slug}`}
-                    >
-                      {post.title}
-                    </Link>
-                  </h3>
-
-                  <p
-                    className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3"
-                    data-testid={`blog-excerpt-${post.slug}`}
-                  >
-                    {post.excerpt}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {post.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded"
-                        data-testid={`blog-tag-${tag
-                          .toLowerCase()
-                          .replace(" ", "-")}-${post.slug}`}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium transition-colors inline-flex items-center"
-                    data-testid={`blog-read-more-${post.slug}`}
-                  >
-                    Read More <ArrowRight className="ml-2 w-4 h-4" />
-                  </Link>
-                </div>
-              </Card>
-              );
-            })}
-          </div>
-
-          <div className="text-center">
-            <Button
-              asChild
-              variant="outline"
-              className="px-8 py-3 border-2 border-primary-600 text-primary-600 dark:text-primary-400 hover:bg-primary-600 hover:text-white inline-flex items-center"
-              data-testid="button-view-all-posts"
-            >
-              <Link href="/blog">
-                View All Posts <ArrowRight className="ml-2 w-4 h-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="contact"
-        className="py-20 bg-white dark:bg-slate-900 transition-colors"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 animate-slide-up">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">
-              Get In Touch
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              I'm always interested in new opportunities and interesting
-              projects. Let's connect!
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-12">
-            <div className="space-y-8">
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center shrink-0">
-                  <Mail className="text-primary-600 dark:text-primary-400" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
-                    Email
-                  </h3>
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
-                    data-testid="contact-email"
-                  >
-                    {site.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center shrink-0">
-                  <Linkedin className="text-primary-600 dark:text-primary-400" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
-                    LinkedIn
-                  </h3>
-                  <a
-                    href={site.linkedin}
-                    className="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
-                    data-testid="contact-linkedin"
-                  >
-                    linkedin.com/in/prayatnabhattarai
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center shrink-0">
-                  <Github className="text-primary-600 dark:text-primary-400" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
-                    GitHub
-                  </h3>
+                <div className="social">
                   <a
                     href={site.github}
-                    className="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
-                    data-testid="contact-github"
+                    aria-label="GitHub"
+                    data-testid="link-github"
                   >
-                    github.com/prayatna
+                    <Github aria-hidden="true" />
+                  </a>
+                  <a
+                    href={site.linkedin}
+                    aria-label="LinkedIn"
+                    data-testid="link-linkedin"
+                  >
+                    <Linkedin aria-hidden="true" />
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center shrink-0">
-                  <MapPin className="text-primary-600 dark:text-primary-400" />
+              <p className="tagline rise" style={{ "--i": 3 } as React.CSSProperties}>
+                Full-Stack Software Engineer passionate about building scalable
+                web applications and sharing knowledge through code.
+              </p>
+
+              <div className="cta rise" style={{ "--i": 4 } as React.CSSProperties}>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => scrollToId("about")}
+                  data-testid="button-view-work"
+                >
+                  View My Work
+                </button>
+                <Button variant="outline" asChild data-testid="button-read-blog">
+                  <Link href="/blog">Read My Blog</Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="band">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 className="section-title">About Me</h2>
+              <p>
+                I'm a passionate software engineer with 8+ years of experience
+                building web applications. I love solving complex problems and
+                creating efficient, scalable solutions.
+              </p>
+            </div>
+
+            <div className="about-grid">
+              <div>
+                <h3 className="block-title">Technical Skills</h3>
+
+                <div className="skill-group">
+                  <h4>Frontend</h4>
+                  <ul className="skill-list">
+                    {skills.frontend.map((name) => (
+                      <li
+                        key={name}
+                        data-testid={`skill-${name.toLowerCase().replace(".", "-")}`}
+                      >
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
-                    Location
-                  </h3>
-                  <p
-                    className="text-gray-600 dark:text-gray-300"
-                    data-testid="contact-location"
-                  >
-                    Australia
-                  </p>
+
+                <div className="skill-group">
+                  <h4>Backend</h4>
+                  <ul className="skill-list">
+                    {skills.backend.map((name) => (
+                      <li
+                        key={name}
+                        data-testid={`skill-${name.toLowerCase().replace(".", "-")}`}
+                      >
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="skill-group">
+                  <h4>Tools & DevOps</h4>
+                  <ul className="skill-list">
+                    {skills.tools.map((name) => (
+                      <li
+                        key={name}
+                        data-testid={`skill-${name
+                          .toLowerCase()
+                          .replace("/", "-")
+                          .replace(" ", "-")}`}
+                      >
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="block-title">Experience</h3>
+                <div className="jobs">
+                  {experience.map((job, index) => (
+                    <article className="job" key={index}>
+                      <div className="job-top">
+                        <h4 data-testid={`job-title-${index}`}>{job.title}</h4>
+                        <span
+                          className="job-period"
+                          data-testid={`job-period-${index}`}
+                        >
+                          {job.period}
+                        </span>
+                      </div>
+                      <p
+                        className="job-company"
+                        data-testid={`job-company-${index}`}
+                      >
+                        {job.company}
+                      </p>
+                      <p
+                        className="job-copy"
+                        data-testid={`job-description-${index}`}
+                      >
+                        {job.description}
+                      </p>
+                    </article>
+                  ))}
                 </div>
               </div>
             </div>
-
-            <form
-              className="space-y-6"
-              onSubmit={handleSubmit}
-              data-testid="contact-form"
-            >
-              <div>
-                <Label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-                >
-                  Name
-                </Label>
-                <Input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  placeholder="Your Name"
-                  className="w-full"
-                  data-testid="input-name"
-                />
-              </div>
-
-              <div>
-                <Label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-                >
-                  Email
-                </Label>
-                <Input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  placeholder="your.email@example.com"
-                  className="w-full"
-                  data-testid="input-email"
-                />
-              </div>
-
-              <div>
-                <Label
-                  htmlFor="subject"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-                >
-                  Subject
-                </Label>
-                <Input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  required
-                  value={formData.subject}
-                  onChange={handleInputChange}
-                  placeholder="What's this about?"
-                  className="w-full"
-                  data-testid="input-subject"
-                />
-              </div>
-
-              <div>
-                <Label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-                >
-                  Message
-                </Label>
-                <Textarea
-                  id="message"
-                  name="message"
-                  rows={6}
-                  required
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  placeholder="Tell me about your project or just say hello!"
-                  className="w-full resize-none"
-                  data-testid="textarea-message"
-                />
-              </div>
-
-              <Button
-                type="submit"
-                className="w-full px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white shadow-lg hover:shadow-xl transition-all"
-                data-testid="button-send-message"
-              >
-                Email me
-              </Button>
-            </form>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <footer className="bg-gray-900 dark:bg-slate-950 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div className="md:col-span-2">
-              <h3 className="text-xl font-bold mb-4 text-primary-400">
-                Prayatna Bhattarai
-              </h3>
-              <p className="text-gray-300 mb-4 max-w-md">
+        <section id="blog" className="band" aria-labelledby="blog-heading">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 className="section-title" id="blog-heading">
+                Latest Blog Posts
+              </h2>
+              <p>
+                I write about software development, technology trends, and
+                lessons learned from building applications.
+              </p>
+            </div>
+
+            <div className="post-list">
+              {blogPosts.map((post) => (
+                <BlogRow key={post.slug} post={post} />
+              ))}
+            </div>
+
+            <div className="list-end">
+              <Button
+                asChild
+                variant="outline"
+                data-testid="button-view-all-posts"
+              >
+                <Link href="/blog">
+                  View All Posts <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="band">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 className="section-title">Get In Touch</h2>
+              <p>
+                I'm always interested in new opportunities and interesting
+                projects. Let's connect!
+              </p>
+            </div>
+
+            <div className="contact-grid">
+              <div className="contact-list">
+                <div className="contact-row">
+                  <Mail aria-hidden="true" />
+                  <div>
+                    <h3>Email</h3>
+                    <a
+                      href={`mailto:${site.email}`}
+                      data-testid="contact-email"
+                    >
+                      {site.email}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="contact-row">
+                  <Linkedin aria-hidden="true" />
+                  <div>
+                    <h3>LinkedIn</h3>
+                    <a href={site.linkedin} data-testid="contact-linkedin">
+                      linkedin.com/in/prayatnabhattarai
+                    </a>
+                  </div>
+                </div>
+
+                <div className="contact-row">
+                  <Github aria-hidden="true" />
+                  <div>
+                    <h3>GitHub</h3>
+                    <a href={site.github} data-testid="contact-github">
+                      github.com/prayatna
+                    </a>
+                  </div>
+                </div>
+
+                <div className="contact-row">
+                  <MapPin aria-hidden="true" />
+                  <div>
+                    <h3>Location</h3>
+                    <p data-testid="contact-location">Australia</p>
+                  </div>
+                </div>
+              </div>
+
+              <form
+                className="form"
+                onSubmit={handleSubmit}
+                data-testid="contact-form"
+              >
+                <div className="field-block">
+                  <Label htmlFor="name" className="field-label">
+                    Name
+                  </Label>
+                  <Input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    autoComplete="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    placeholder="Your Name"
+                    data-testid="input-name"
+                  />
+                </div>
+
+                <div className="field-block">
+                  <Label htmlFor="email" className="field-label">
+                    Email
+                  </Label>
+                  <Input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    autoComplete="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    placeholder="your.email@example.com"
+                    data-testid="input-email"
+                  />
+                </div>
+
+                <div className="field-block">
+                  <Label htmlFor="subject" className="field-label">
+                    Subject
+                  </Label>
+                  <Input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    required
+                    value={formData.subject}
+                    onChange={handleInputChange}
+                    placeholder="What's this about?"
+                    data-testid="input-subject"
+                  />
+                </div>
+
+                <div className="field-block">
+                  <Label htmlFor="message" className="field-label">
+                    Message
+                  </Label>
+                  <Textarea
+                    id="message"
+                    name="message"
+                    rows={6}
+                    required
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    placeholder="Tell me about your project or just say hello!"
+                    data-testid="textarea-message"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  className="btn-block"
+                  data-testid="button-send-message"
+                >
+                  Email me
+                </Button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="wrap">
+          <div className="footer-grid">
+            <div>
+              <h3 className="footer-name">Prayatna Bhattarai</h3>
+              <p className="footer-blurb">
                 Full-stack software engineer passionate about building scalable
                 applications and sharing knowledge through code.
               </p>
-              <div className="flex space-x-4">
+              <div className="footer-social">
                 <a
                   href={site.github}
-                  className="text-gray-400 hover:text-primary-400 transition-colors"
+                  aria-label="GitHub"
                   data-testid="footer-github"
                 >
-                  <Github className="text-xl" />
+                  <Github aria-hidden="true" />
                 </a>
                 <a
                   href={site.linkedin}
-                  className="text-gray-400 hover:text-primary-400 transition-colors"
+                  aria-label="LinkedIn"
                   data-testid="footer-linkedin"
                 >
-                  <Linkedin className="text-xl" />
+                  <Linkedin aria-hidden="true" />
                 </a>
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-gray-400 hover:text-primary-400 transition-colors"
+                  aria-label="Email"
                   data-testid="footer-email"
                 >
-                  <Mail className="text-xl" />
+                  <Mail aria-hidden="true" />
                 </a>
               </div>
             </div>
 
-            <div>
-              <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-              <ul className="space-y-2">
+            <div className="footer-col">
+              <h4>Quick Links</h4>
+              <ul>
                 <li>
-                  <a
-                    href="/#home"
-                    className="text-gray-300 hover:text-primary-400 transition-colors"
-                    data-testid="footer-link-home"
-                  >
+                  <a href="/#home" data-testid="footer-link-home">
                     Home
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="/#about"
-                    className="text-gray-300 hover:text-primary-400 transition-colors"
-                    data-testid="footer-link-about"
-                  >
+                  <a href="/#about" data-testid="footer-link-about">
                     About
                   </a>
                 </li>
                 <li>
-                  <Link
-                    href="/blog"
-                    className="text-gray-300 hover:text-primary-400 transition-colors"
-                    data-testid="footer-link-blog"
-                  >
+                  <Link href="/blog" data-testid="footer-link-blog">
                     Blog
                   </Link>
                 </li>
                 <li>
-                  <a
-                    href="/#contact"
-                    className="text-gray-300 hover:text-primary-400 transition-colors"
-                    data-testid="footer-link-contact"
-                  >
+                  <a href="/#contact" data-testid="footer-link-contact">
                     Contact
                   </a>
                 </li>
               </ul>
             </div>
 
-            <div>
-              <h4 className="text-lg font-semibold mb-4">Recent Posts</h4>
-              <ul className="space-y-2">
+            <div className="footer-col">
+              <h4>Recent Posts</h4>
+              <ul>
                 {blogPosts.slice(0, 3).map((post) => (
                   <li key={post.slug}>
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="text-gray-300 hover:text-primary-400 transition-colors text-sm"
                       data-testid={`footer-recent-post-${post.slug}`}
                     >
                       {post.title.length > 30
@@ -726,19 +478,16 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-400 text-sm" data-testid="footer-copyright">
+          <div className="footer-base">
+            <p data-testid="footer-copyright">
               © {new Date().getFullYear()} {site.name}. All rights reserved.
             </p>
-            <p
-              className="text-gray-400 text-sm mt-4 md:mt-0"
-              data-testid="footer-tech-stack"
-            >
+            <p data-testid="footer-tech-stack">
               Built with React, TypeScript, and Tailwind CSS
             </p>
           </div>
         </div>
       </footer>
-    </div>
+    </>
   );
 }
