@@ -1219,13 +1219,17 @@
 
 @keyframes rise {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
+}
+
+/* The heading stays fully opaque. The rise is only a nudge, so the name
+   is on screen even when animations do not run or a capture lands on frame one. */
+.rise {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1247,6 +1251,12 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .rise {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .post-row:hover {
