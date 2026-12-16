@@ -57,25 +57,55 @@ for (const line of css.split("\n")) {
   }
 }
 
+// Exactly these two families. Instrument Serif is the display face; Inter is body/UI.
+const allowedWebFonts = new Set(["inter", "instrument serif"]);
+
+function loadsOf(family) {
+  let total = 0;
+  for (const [name, count] of counts) {
+    if (name.toLowerCase() === family.toLowerCase()) total += count;
+  }
+  return total;
+}
+
 for (const [family, count] of counts) {
   if (count > 1) {
     errors.push(
       `Google font "${family}" is requested ${count} times. Keep a single stylesheet link in client/index.html and do not also @import it from CSS.`,
     );
   }
-  if (![...declared].some((name) => name.toLowerCase() === family.toLowerCase())) {
+  if (!allowedWebFonts.has(family.toLowerCase())) {
     errors.push(
-      `Remove "${family}" from the Google Fonts stylesheet. The only web font this site declares is Inter, in client/src/index.css.`,
+      `Remove "${family}" from the Google Fonts stylesheet. This site loads exactly two web fonts: Inter and Instrument Serif.`,
+    );
+  } else if (![...declared].some((name) => name.toLowerCase() === family.toLowerCase())) {
+    errors.push(
+      `"${family}" is loaded from Google Fonts but is not declared in CSS. Declare it in client/src/index.css.`,
     );
   }
 }
 
 for (const family of declared) {
   if (systemFonts.has(family.toLowerCase())) continue;
-  const loads = counts.get(family) ?? 0;
+  if (!allowedWebFonts.has(family.toLowerCase())) {
+    errors.push(
+      `"${family}" is set as a font in CSS. This site uses exactly Inter and Instrument Serif as web fonts.`,
+    );
+    continue;
+  }
+  const loads = loadsOf(family);
   if (loads !== 1) {
     errors.push(
       `"${family}" is set as a font in CSS but is loaded ${loads} time(s). Add one family=${family.replace(/ /g, "+")} request to the stylesheet link in client/index.html.`,
+    );
+  }
+}
+
+for (const family of allowedWebFonts) {
+  const declaredOnce = [...declared].some((name) => name.toLowerCase() === family);
+  if (!declaredOnce || loadsOf(family) !== 1) {
+    errors.push(
+      `Web font "${family}" must be declared in CSS and loaded once from client/index.html. This site uses exactly Inter and Instrument Serif.`,
     );
   }
 }

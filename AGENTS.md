@@ -23,9 +23,8 @@ The blog is a static, file-driven system served from `client/public/blog/`:
 - **Routes:** `/blog` (`BlogList`) and `/blog/:slug` (`BlogPostPage`) in `client/src/App.tsx`.
 - **Home preview:** `client/src/pages/Home.tsx` also calls `getBlogPosts()` (via
   react-query) and shows the latest 3 posts (`slice(0, 3)`, index.json is newest-first)
-  in the "Latest Blog Posts" section and footer "Recent Posts". Since `BlogPost` has no
-  gradient/icon fields, the card visuals come from module-level `BLOG_GRADIENTS`/`BLOG_ICONS`
-  arrays cycled by card index.
+  in the "Latest Blog Posts" section and footer "Recent Posts", as a text list
+  (date, title, excerpt, tags). There are no gradient cards or per-post icons.
 
 ### Adding a post
 1. Add a `<slug>.md` file with the body under `client/public/blog/`.
@@ -35,7 +34,9 @@ The blog is a static, file-driven system served from `client/public/blog/`:
 `client/src/components/BlogPost.tsx` renders bodies with **react-markdown** +
 `remark-gfm` (tables, strikethrough, task lists, autolinks) + `rehypeHighlightPosts`
 from `client/src/lib/highlight.ts` (highlight.js grammars for the languages the
-posts actually fence; theme `github-dark.css` imported in the component).
+posts actually fence). Syntax colors are the custom light/dark rules in
+`client/src/index.css` under `.blog-content`. Do not import a highlight.js theme
+stylesheet.
 Do not switch this back to `rehype-highlight`: that import pulls lowlight's whole
 common grammar set into the client bundle. `scripts/guards/highlight-languages.mjs` fails if it returns.
 Links get `target="_blank" rel="noopener noreferrer"`. Blog typography lives under the

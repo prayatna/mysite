@@ -2,20 +2,17 @@ import { Link, useLocation } from "wouter";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { useState, useEffect } from "react";
+import { scrollToId } from "@/lib/scroll";
 
 export default function Navigation() {
   const { theme, setTheme } = useTheme();
   const [location] = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const scrollToSection = (sectionId: string) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   const goToSection = (sectionId: string) => {
     setIsMenuOpen(false);
     if (location === "/") {
-      scrollToSection(sectionId);
+      scrollToId(sectionId);
       return;
     }
     window.location.assign(`/#${sectionId}`);
@@ -24,9 +21,18 @@ export default function Navigation() {
   useEffect(() => {
     if (location === "/" && window.location.hash) {
       const sectionId = window.location.hash.slice(1);
-      setTimeout(() => scrollToSection(sectionId), 100);
+      setTimeout(() => scrollToId(sectionId), 100);
     }
   }, [location]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMenuOpen]);
 
   const isActive = (path: string) => {
     if (path === "/" && location === "/") return true;
@@ -38,125 +44,133 @@ export default function Navigation() {
     return false;
   };
 
+  const themeLabel =
+    theme === "light" ? "Switch to dark theme" : "Switch to light theme";
+
   return (
-    <header className="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-slate-700 transition-colors">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center">
-            <Link
-              href="/"
-              className="text-xl font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors"
-              data-testid="logo-link"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Prayatna Bhattarai
-            </Link>
-          </div>
+    <header className="site-header">
+      <div className="bar wrap">
+        <Link
+          href="/"
+          className="logo"
+          data-testid="logo-link"
+          onClick={() => setIsMenuOpen(false)}
+        >
+          Prayatna Bhattarai
+        </Link>
 
-          <div className="hidden md:flex items-center space-x-8">
-            <Link
-              href="/"
-              className={`transition-colors ${
-                isActive("/")
-                  ? "text-primary-600 dark:text-primary-400"
-                  : "text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
-              }`}
-              data-testid="nav-home"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Home
-            </Link>
-            <button
-              onClick={() => goToSection("about")}
-              className="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-              data-testid="nav-about"
-            >
-              About
-            </button>
-            <Link
-              href="/blog"
-              className={`transition-colors ${
-                isActive("/blog")
-                  ? "text-primary-600 dark:text-primary-400"
-                  : "text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
-              }`}
-              data-testid="nav-blog"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Blog
-            </Link>
-            <button
-              onClick={() => goToSection("contact")}
-              className="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-              data-testid="nav-contact"
-            >
-              Contact
-            </button>
-          </div>
+        <nav className="site-nav" aria-label="Main">
+          <Link
+            href="/"
+            className="nav-link"
+            aria-current={isActive("/") ? "page" : undefined}
+            data-testid="nav-home"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Home
+          </Link>
+          <button
+            type="button"
+            className="nav-link"
+            onClick={() => goToSection("about")}
+            data-testid="nav-about"
+          >
+            About
+          </button>
+          <Link
+            href="/blog"
+            className="nav-link"
+            aria-current={isActive("/blog") ? "page" : undefined}
+            data-testid="nav-blog"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Blog
+          </Link>
+          <button
+            type="button"
+            className="nav-link"
+            onClick={() => goToSection("contact")}
+            data-testid="nav-contact"
+          >
+            Contact
+          </button>
+        </nav>
 
-          <div className="flex items-center space-x-4">
-            <button
-              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-              className="p-2 rounded-lg bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
-              data-testid="theme-toggle"
-            >
-              {theme === "light" ? (
-                <Sun className="h-5 w-5 text-yellow-500" />
-              ) : (
-                <Moon className="h-5 w-5 text-slate-400" />
-              )}
-            </button>
+        <div className="actions">
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            aria-label={themeLabel}
+            data-testid="theme-toggle"
+          >
+            {theme === "light" ? (
+              <Sun className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Moon className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
 
-            <button
-              className="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              data-testid="mobile-menu-button"
-            >
-              {isMenuOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
-              )}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="icon-btn menu-btn"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-nav"
+            data-testid="mobile-menu-button"
+          >
+            {isMenuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
         </div>
+      </div>
 
-        {isMenuOpen && (
-          <div className="md:hidden border-t border-gray-200 dark:border-slate-700 py-4">
-            <div className="flex flex-col space-y-4">
-              <Link
-                href="/"
-                className="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                data-testid="mobile-nav-home"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Home
-              </Link>
-              <button
-                onClick={() => goToSection("about")}
-                className="text-left text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                data-testid="mobile-nav-about"
-              >
-                About
-              </button>
-              <Link
-                href="/blog"
-                className="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                data-testid="mobile-nav-blog"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Blog
-              </Link>
-              <button
-                onClick={() => goToSection("contact")}
-                className="text-left text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                data-testid="mobile-nav-contact"
-              >
-                Contact
-              </button>
-            </div>
-          </div>
-        )}
+      <nav
+        id="mobile-nav"
+        className="mobile-nav"
+        aria-label="Mobile"
+        hidden={!isMenuOpen}
+      >
+        <div className="wrap">
+          <Link
+            href="/"
+            className="nav-link"
+            aria-current={isActive("/") ? "page" : undefined}
+            data-testid="mobile-nav-home"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Home
+          </Link>
+          <button
+            type="button"
+            className="nav-link"
+            onClick={() => goToSection("about")}
+            data-testid="mobile-nav-about"
+          >
+            About
+          </button>
+          <Link
+            href="/blog"
+            className="nav-link"
+            aria-current={isActive("/blog") ? "page" : undefined}
+            data-testid="mobile-nav-blog"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Blog
+          </Link>
+          <button
+            type="button"
+            className="nav-link"
+            onClick={() => goToSection("contact")}
+            data-testid="mobile-nav-contact"
+          >
+            Contact
+          </button>
+        </div>
       </nav>
     </header>
   );
