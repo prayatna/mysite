@@ -1,5 +1,6 @@
 import { useRoute, Link } from "wouter";
-import { ArrowLeft, Twitter, Linkedin, LinkIcon, User } from "lucide-react";
+import { ArrowLeft, LinkIcon, User } from "lucide-react";
+import { Linkedin, Twitter } from "@/components/BrandIcons";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { getBlogPost } from "@/lib/blog";
