@@ -12,6 +12,10 @@ updates:
           - "react-dom"
           - "@types/react"
           - "@types/react-dom"
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
   - package-ecosystem: github-actions
     directory: /
     schedule:

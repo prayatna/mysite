@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import { Mail, Github, Linkedin, ArrowRight, MapPin } from "lucide-react";
+import { Mail, ArrowRight, MapPin } from "lucide-react";
+import { Github, Linkedin } from "@/components/BrandIcons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
